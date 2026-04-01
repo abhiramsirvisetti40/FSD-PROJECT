@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebBasedStudentGroupingManagementTask</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-icon">🎓</span>
+          <div>
+            <h1>FSAD-PS35</h1>
+            <small>Project Manager</small>
+          </div>
+        </div>
+        <nav class="menu"><a class="active" href="#">Dashboard</a><a href="#">Projects</a><a href="#">Groups</a></nav>
+        <div class="role-card"><strong>CURRENT ROLE</strong><span class="role" id="currentRole">Guest</span></div>
+      </aside>
+
+      <main class="content">
+        <section class="auth-row" id="authRow">
+          <div><strong id="userLabel">Not signed in</strong></div>
+          <div>
+            <button id="loginBtn" class="primary">Login</button>
+            <button id="registerBtn" class="secondary">Register</button>
+            <button id="logoutBtn" class="secondary" hidden>Logout</button>
+          </div>
+        </section>
+
+        <header class="topbar">
+          <div><h2>WebBasedStudentGroupingManagementTask</h2><p>Project: webbasedstudentgropingmanagementtask</p></div>
+          <div class="actions"><button id="createGroupBtn" class="primary">+ Create Group</button>
+            <div class="toggle-container"><button id="teacherBtn" class="active">Teacher</button><button id="studentBtn">Student</button></div>
+          </div>
+        </header>
+
+        <section class="quick-actions">
+          <a class="action-card" href="#" id="dashboardLink"><img src="https://img.icons8.com/fluency/48/000000/combo-chart.png" alt="Dashboard"/><strong>Dashboard</strong><span>Open analytics and overview</span></a>
+          <a class="action-card" href="#" id="projectsLink"><img src="https://img.icons8.com/fluency/48/000000/task.png" alt="Projects"/><strong>Projects</strong><span>Explore project details</span></a>
+          <a class="action-card" href="#" id="groupsLink"><img src="https://img.icons8.com/fluency/48/000000/teamwork.png" alt="Groups"/><strong>Groups</strong><span>Manage class groups</span></a>
+        </section>
+
+        <section id="groups" class="group-list"></section>
+      </main>
+    </div>
+
+    <dialog id="groupDialog" class="modal">
+      <form method="dialog" id="groupForm">
+        <h3 id="dialogTitle">Create New Group</h3>
+        <label>Group Name <input id="groupName" required /></label>
+        <label>Members (one per line; name|email) <textarea id="groupMembers" rows="4" required></textarea></label>
+        <label>Project Title <input id="projectTitle" required /></label>
+        <label>Project Progress <input id="projectProgress" type="number" min="0" max="100" value="0" /></label>
+        <label>Project Steps (one per line) <textarea id="projectSteps" rows="3" placeholder="e.g. Design phase;Development;Testing"></textarea></label>
+        <label>Due Date <input id="projectDue" type="date" /></label>
+
+        <menu class="dialog-actions"><button id="cancelBtn" type="reset">Cancel</button><button id="saveGroupBtn" type="submit">Save</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="authDialog" class="modal">
+      <form method="dialog" id="authForm">
+        <h3 id="authTitle">Login</h3>
+        <label>Email <input id="authEmail" type="email" required /></label>
+        <label>Password <input id="authPassword" type="password" required /></label>
+        <label id="roleLabel" style="display:none;">Role
+          <select id="authRole"><option value="Teacher">Teacher</option><option value="Student" selected>Student</option></select>
+        </label>
+
+        <menu class="dialog-actions"><button id="authCancelBtn" type="reset">Cancel</button><button id="authSubmitBtn" type="submit" class="primary">Continue</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="projectDialog" class="modal">
+      <section id="projectDetail"></section>
+      <section id="projectActions"></section>
+      <menu class="dialog-actions"><button id="closeProjectBtn" type="button">Close</button></menu>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
